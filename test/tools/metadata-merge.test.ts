@@ -14,7 +14,7 @@ import { hasQuarto } from '../support/quarto.ts';
  * These tests measure Quarto, not the server. SPECS.md keeps every YAML merge inside Quarto, so a
  * Quarto upgrade that changes a rule must fail the build and force a documentation change.
  *
- * Measured on Quarto 1.11.9. SPECS.md holds the same table.
+ * SPECS.md holds the same table.
  *
  * Caution: `quarto inspect` and a real render list `author` in a different order. Every author case therefore
  * asserts the rendered output, which is what a user sees.

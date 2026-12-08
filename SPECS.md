@@ -59,7 +59,7 @@ type CreateProjectResult = {
 quarto create project <type> . --no-open --no-prompt
 ```
 
-Verified on Quarto 1.11.9: `.` creates the project in the current directory.
+`.` creates the project in the current directory.
 
 4. If `config` exists, replace `_quarto.yml` with its YAML form.
 5. If the resolved metadata has one key or more, write `_metadata.yml` with its YAML form.
@@ -269,7 +269,7 @@ merges key by key. A sequence does not follow that order. Read "Limits".
 | `authors` in the document | one `author`      | —                   | one `authors`      | two authors                                |
 | Subdirectory              | one `author`      | —                   | —                  | the project root only                      |
 
-Measured on Quarto 1.11.9. `test/tools/metadata-merge.test.ts` holds one test for each row. A
+`test/tools/metadata-merge.test.ts` holds one test for each row. A
 Quarto upgrade that changes a rule fails the build.
 
 ### Limits
@@ -295,8 +295,8 @@ reach the rendered page.
 
 A document does the same. An `author` key in the document front matter also adds to the inherited
 list. The rendered page lists the author from the defaults, the author of the document, and the
-author from the project config, in that order. Quarto 1.10 replaced the list in this case. Quarto
-1.11 does not.
+author from the project config, in that order. Quarto 1.10 replaced the list in this case. Current Quarto
+does not.
 
 Caution: `quarto inspect` lists the same authors in another order: project config, defaults, document.
 Trust the rendered page.
