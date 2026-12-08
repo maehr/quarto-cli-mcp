@@ -1,6 +1,6 @@
 name: Bug report
 description: Report incorrect behavior in the MCP server.
-labels: ['bug']
+labels: ["bug"]
 body:
   - type: textarea
     id: what-happened

@@ -6,11 +6,11 @@ Provide a thin MCP wrapper for the Quarto CLI.
 
 The MCP must:
 
-* create a temporary Quarto project,
-* write initial project files,
-* remember one set of metadata defaults,
-* render the project,
-* inspect the project.
+- create a temporary Quarto project,
+- write initial project files,
+- remember one set of metadata defaults,
+- render the project,
+- inspect the project.
 
 The MCP must not copy Quarto configuration logic.
 
@@ -22,11 +22,11 @@ Quarto remains the source of truth for configuration, formats, render behavior, 
 
 Expose only these tools:
 
-* `quarto_create_project`
-* `quarto_render`
-* `quarto_inspect`
-* `quarto_defaults_get`
-* `quarto_defaults_set`
+- `quarto_create_project`
+- `quarto_render`
+- `quarto_inspect`
+- `quarto_defaults_get`
+- `quarto_defaults_set`
 
 ---
 
@@ -34,18 +34,18 @@ Expose only these tools:
 
 ```ts
 type CreateProjectInput = {
-  type?: string; // default: "default"
-  config?: Record<string, unknown>;
-  metadata?: Record<string, unknown>;
-  useDefaults?: boolean; // default: true
-  files?: Array<{
-    path: string;
-    content: string;
-  }>;
+	type?: string; // default: "default"
+	config?: Record<string, unknown>;
+	metadata?: Record<string, unknown>;
+	useDefaults?: boolean; // default: true
+	files?: Array<{
+		path: string;
+		content: string;
+	}>;
 };
 
 type CreateProjectResult = {
-  projectId: string;
+	projectId: string;
 };
 ```
 
@@ -59,7 +59,7 @@ type CreateProjectResult = {
 quarto create project <type> . --no-open --no-prompt
 ```
 
-Verified on Quarto 1.10.18: `.` creates the project in the current directory.
+`.` creates the project in the current directory.
 
 4. If `config` exists, replace `_quarto.yml` with its YAML form.
 5. If the resolved metadata has one key or more, write `_metadata.yml` with its YAML form.
@@ -68,19 +68,19 @@ Verified on Quarto 1.10.18: `.` creates the project in the current directory.
 
 ### Rules
 
-* `config` is generic YAML data.
-* Reject a `type` that Quarto would read as an option.
-* Do not define a Quarto configuration schema.
-* Do not merge `config` with generated Quarto configuration.
-* If `config` is absent, keep the generated `_quarto.yml`.
-* `metadata` is generic YAML data.
-* Do not merge `metadata` with `config`. Quarto merges the two files.
-* Reject `_quarto.yml` in `files`. This rule applies to the project root only.
-* Reject `_metadata.yml` in `files`. This rule applies to the project root only.
-* A nested path such as `chapters/_metadata.yml` stays legal.
-* `files` contains UTF-8 text files only.
-* All file paths are relative to the project root.
-* Reject absolute paths and paths outside the project root.
+- `config` is generic YAML data.
+- Reject a `type` that Quarto would read as an option.
+- Do not define a Quarto configuration schema.
+- Do not merge `config` with generated Quarto configuration.
+- If `config` is absent, keep the generated `_quarto.yml`.
+- `metadata` is generic YAML data.
+- Do not merge `metadata` with `config`. Quarto merges the two files.
+- Reject `_quarto.yml` in `files`. This rule applies to the project root only.
+- Reject `_metadata.yml` in `files`. This rule applies to the project root only.
+- A nested path such as `chapters/_metadata.yml` stays legal.
+- `files` contains UTF-8 text files only.
+- All file paths are relative to the project root.
+- Reject absolute paths and paths outside the project root.
 
 ---
 
@@ -88,21 +88,21 @@ Verified on Quarto 1.10.18: `.` creates the project in the current directory.
 
 ```ts
 type RenderInput = {
-  projectId: string;
-  input?: string;
-  to?: string;
-  output?: string;
-  execute?: boolean;
+	projectId: string;
+	input?: string;
+	to?: string;
+	output?: string;
+	execute?: boolean;
 };
 
 type RenderResult = {
-  success: boolean;
-  files: Array<{
-    path: string;
-    mimeType?: string;
-  }>;
-  stdout: string;
-  stderr: string;
+	success: boolean;
+	files: Array<{
+		path: string;
+		mimeType?: string;
+	}>;
+	stdout: string;
+	stderr: string;
 };
 ```
 
@@ -117,24 +117,24 @@ quarto render [input]
 
 ### Rules
 
-* If `input` is absent, render the project.
-* Keep `to` as a string. Reject a value that Quarto would read as an option.
-* Use `--no-execute` by default.
-* Use `--execute` only when `execute: true`.
-* Put Quarto options in `_quarto.yml`, `_metadata.yml`, or document YAML.
-* Do not add other Quarto render options to the MCP API.
-* `input` and `output` are relative to the project root.
-* Reject absolute paths and paths outside the project root.
-* Reject option-like path values.
-* Reject `output: "-"`.
-* `files` contains files created or modified by this render.
-* Exclude paths under `.quarto/`. Quarto uses that directory for its own cache and
+- If `input` is absent, render the project.
+- Keep `to` as a string. Reject a value that Quarto would read as an option.
+- Use `--no-execute` by default.
+- Use `--execute` only when `execute: true`.
+- Put Quarto options in `_quarto.yml`, `_metadata.yml`, or document YAML.
+- Do not add other Quarto render options to the MCP API.
+- `input` and `output` are relative to the project root.
+- Reject absolute paths and paths outside the project root.
+- Reject option-like path values.
+- Reject `output: "-"`.
+- `files` contains files created or modified by this render.
+- Exclude paths under `.quarto/`. Quarto uses that directory for its own cache and
   cross-reference index.
-* Do not report deleted files. A client cannot read a file that no longer exists.
-* Return file paths relative to the project root.
-* Determine `mimeType` only when possible.
-* Set `success: false` when Quarto exits with a non-zero status.
-* Preserve Quarto `stdout` and `stderr`.
+- Do not report deleted files. A client cannot read a file that no longer exists.
+- Return file paths relative to the project root.
+- Determine `mimeType` only when possible.
+- Set `success: false` when Quarto exits with a non-zero status.
+- Preserve Quarto `stdout` and `stderr`.
 
 ---
 
@@ -142,8 +142,8 @@ quarto render [input]
 
 ```ts
 type InspectInput = {
-  projectId: string;
-  input?: string;
+	projectId: string;
+	input?: string;
 };
 
 type InspectResult = Record<string, unknown>;
@@ -157,13 +157,13 @@ quarto inspect [input]
 
 ### Rules
 
-* If `input` is absent, inspect the project.
-* `input` is relative to the project root.
-* Reject absolute paths and paths outside the project root.
-* Parse Quarto stdout as JSON.
-* Return the parsed JSON without field changes.
-* The MCP must not add absolute paths.
-* Quarto inspect output can contain paths produced by Quarto.
+- If `input` is absent, inspect the project.
+- `input` is relative to the project root.
+- Reject absolute paths and paths outside the project root.
+- Parse Quarto stdout as JSON.
+- Return the parsed JSON without field changes.
+- The MCP must not add absolute paths.
+- Quarto inspect output can contain paths produced by Quarto.
 
 ---
 
@@ -173,17 +173,17 @@ quarto inspect [input]
 type DefaultsGetInput = Record<string, never>;
 
 type DefaultsResult = {
-  path: string;
-  metadata: Record<string, unknown>;
+	path: string;
+	metadata: Record<string, unknown>;
 };
 ```
 
 ### Rules
 
-* Read the defaults file. See "Metadata Defaults".
-* Return an empty `metadata` when the file is absent. An absent file is not an error.
-* Return `path`, because the user needs the path to edit the file.
-* `path` is the only absolute path that the MCP returns. Project roots stay private.
+- Read the defaults file. See "Metadata Defaults".
+- Return an empty `metadata` when the file is absent. An absent file is not an error.
+- Return `path`, because the user needs the path to edit the file.
+- `path` is the only absolute path that the MCP returns. Project roots stay private.
 
 ---
 
@@ -191,7 +191,7 @@ type DefaultsResult = {
 
 ```ts
 type DefaultsSetInput = {
-  metadata: Record<string, unknown>;
+	metadata: Record<string, unknown>;
 };
 
 type DefaultsSetResult = DefaultsResult;
@@ -199,12 +199,12 @@ type DefaultsSetResult = DefaultsResult;
 
 ### Rules
 
-* `metadata` is generic YAML data.
-* Replace the whole file. Do not merge the new value with the stored value.
-* Create the parent directory when it is absent.
-* To clear the defaults, send `metadata: {}`.
-* Serialize concurrent writes to the file.
-* Return the stored value and the file path.
+- `metadata` is generic YAML data.
+- Replace the whole file. Do not merge the new value with the stored value.
+- Create the parent directory when it is absent.
+- To clear the defaults, send `metadata: {}`.
+- Serialize concurrent writes to the file.
+- Return the stored value and the file path.
 
 ---
 
@@ -237,13 +237,13 @@ The path is server configuration. It is not an MCP tool parameter.
 
 ### Rules
 
-* The file contains one YAML mapping.
-* Treat an empty file as an empty mapping.
-* Return a tool error when the file holds invalid YAML.
-* Return a tool error when the file holds a scalar or a sequence.
-* Caution: resolve the metadata before you create the temporary directory. A malformed file must
+- The file contains one YAML mapping.
+- Treat an empty file as an empty mapping.
+- Return a tool error when the file holds invalid YAML.
+- Return a tool error when the file holds a scalar or a sequence.
+- Caution: resolve the metadata before you create the temporary directory. A malformed file must
   not leave a temporary directory on disk.
-* Do not create a project without the metadata when the file is malformed.
+- Do not create a project without the metadata when the file is malformed.
 
 ### Precedence
 
@@ -256,20 +256,20 @@ The MCP does not merge YAML.
 A scalar key follows that order. A higher level replaces the value of a lower level. A mapping
 merges key by key. A sequence does not follow that order. Read "Limits".
 
-| Case | Defaults | Project config | Document | Result |
-| --- | --- | --- | --- | --- |
-| Scalar | `lang: en` | `lang: de` | — | `en` |
-| Scalar | `lang: en` | `lang: de` | `lang: fr` | `fr` |
-| Nested mapping | `execute.echo` | `execute.warning` | — | both keys |
-| One format | `format.html.toc` | `format.html.theme` | — | both keys |
-| Sibling format | `format.html` | `format.pdf` | — | `html` only |
-| Author, entries differ | one `author` | one other `author` | — | two authors |
-| Author, entries identical | one `author` | the same `author` | — | one author |
-| Author in the document | one `author` | one other `author` | one other `author` | the document author only |
-| `authors` in the document | one `author` | — | one `authors` | two authors |
-| Subdirectory | one `author` | — | — | the project root only |
+| Case                      | Defaults          | Project config      | Document           | Result                                     |
+| ------------------------- | ----------------- | ------------------- | ------------------ | ------------------------------------------ |
+| Scalar                    | `lang: en`        | `lang: de`          | —                  | `en`                                       |
+| Scalar                    | `lang: en`        | `lang: de`          | `lang: fr`         | `fr`                                       |
+| Nested mapping            | `execute.echo`    | `execute.warning`   | —                  | both keys                                  |
+| One format                | `format.html.toc` | `format.html.theme` | —                  | both keys                                  |
+| Sibling format            | `format.html`     | `format.pdf`        | —                  | `html` only                                |
+| Author, entries differ    | one `author`      | one other `author`  | —                  | two authors                                |
+| Author, entries identical | one `author`      | the same `author`   | —                  | one author                                 |
+| Author in the document    | one `author`      | one other `author`  | one other `author` | three authors: defaults, document, project |
+| `authors` in the document | one `author`      | —                   | one `authors`      | two authors                                |
+| Subdirectory              | one `author`      | —                   | —                  | the project root only                      |
 
-Measured on Quarto 1.10.18. `test/tools/metadata-merge.test.ts` holds one test for each row. A
+`test/tools/metadata-merge.test.ts` holds one test for each row. A
 Quarto upgrade that changes a rule fails the build.
 
 ### Limits
@@ -293,16 +293,19 @@ that is identical to another entry. It does not replace the sequence.
 A project config that names one other author still carries the author from the defaults. Both names
 reach the rendered page.
 
-A document behaves differently. An `author` key in the document front matter replaces the whole
-inherited list. Only the author of the document reaches the rendered page.
+A document does the same. An `author` key in the document front matter also adds to the inherited
+list. The rendered page lists the author from the defaults, the author of the document, and the
+author from the project config, in that order. Quarto 1.10 replaced the list in this case. Current Quarto
+does not.
 
-Caution: `quarto inspect` reports the joined list for that case. The render then narrows the list.
+Caution: `quarto inspect` lists the same authors in another order: project config, defaults, document.
 Trust the rendered page.
 
 Caution: `authors` is a different key from `author`. An `authors` key in a document does not replace
 the inherited `author`. Both names reach the rendered page.
 
-Set `useDefaults: false`, or pass an explicit `metadata`, when a project needs its own author list.
+Set `useDefaults: false`, or pass an explicit `metadata`, when a project needs its own author list. No
+other setting removes an author from the defaults.
 
 #### Limit — the defaults do not reach a subdirectory
 
@@ -322,8 +325,8 @@ The MCP must not work around this limit. This document forbids a YAML merge in t
 
 ```ts
 type ProjectState = {
-  id: string;
-  root: string;
+	id: string;
+	root: string;
 };
 ```
 
@@ -333,13 +336,13 @@ Clients use only `projectId`.
 
 ### Lifecycle
 
-* Generate opaque random project IDs.
-* Keep project roots private.
-* Store project state in the MCP server process.
-* A project ID is valid only for the current server process.
-* Remove a project directory if project creation fails.
-* Remove temporary projects when the server stops.
-* Serialize operations for the same project.
+- Generate opaque random project IDs.
+- Keep project roots private.
+- Store project state in the MCP server process.
+- A project ID is valid only for the current server process.
+- Remove a project directory if project creation fails.
+- Remove temporary projects when the server stops.
+- Serialize operations for the same project.
 
 ---
 
@@ -348,9 +351,9 @@ Clients use only `projectId`.
 Run Quarto without a shell.
 
 ```ts
-spawn("quarto", args, {
-  cwd: project.root,
-  shell: false
+spawn('quarto', args, {
+	cwd: project.root,
+	shell: false,
 });
 ```
 
@@ -368,9 +371,9 @@ Apply path checks to all MCP path parameters and file writes.
 
 The MCP must:
 
-* reject absolute paths,
-* reject `..` path escapes,
-* reject paths that resolve outside the project root.
+- reject absolute paths,
+- reject `..` path escapes,
+- reject paths that resolve outside the project root.
 
 Do not inspect Quarto configuration to find embedded paths.
 
@@ -396,9 +399,9 @@ Do not copy Quarto security or configuration rules into the MCP.
 
 The server should define:
 
-* a render timeout,
-* stdout and stderr size limits,
-* temporary storage limits.
+- a render timeout,
+- stdout and stderr size limits,
+- temporary storage limits.
 
 These limits are server configuration.
 
@@ -410,13 +413,13 @@ They are not MCP tool parameters.
 
 Return an MCP tool error for:
 
-* unknown `projectId`,
-* invalid paths,
-* invalid arguments,
-* failed process startup,
-* invalid inspect JSON,
-* an unreadable defaults file,
-* a defaults file that does not hold one YAML mapping.
+- unknown `projectId`,
+- invalid paths,
+- invalid arguments,
+- failed process startup,
+- invalid inspect JSON,
+- an unreadable defaults file,
+- a defaults file that does not hold one YAML mapping.
 
 For `quarto_render`, also return the defined `RenderResult` when Quarto starts but exits with a non-zero status.
 
@@ -426,15 +429,15 @@ For `quarto_render`, also return the defined `RenderResult` when Quarto starts b
 
 Do not expose these commands in v0.2:
 
-* `preview`
-* `serve`
-* `publish`
-* `install`
-* `update`
-* `remove`
-* `pandoc`
-* `typst`
-* `run`
+- `preview`
+- `serve`
+- `publish`
+- `install`
+- `update`
+- `remove`
+- `pandoc`
+- `typst`
+- `run`
 
 Do not add a general Quarto command tool.
 

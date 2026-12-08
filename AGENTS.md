@@ -28,17 +28,17 @@ The `quarto` executable must be on `PATH`. Tests that call Quarto skip when it i
 
 ### Commands
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm install` | Install dependencies and the Git hooks. |
-| `pnpm lint` | Run Biome. |
-| `pnpm format` | Apply Biome fixes and formatting. |
-| `pnpm typecheck` | Run the TypeScript compiler. |
-| `pnpm test` | Run Vitest with coverage. |
-| `pnpm check` | Run lint, typecheck, and test. |
-| `pnpm build` | Compile `src/` to `dist/`. |
-| `pnpm start` | Start the stdio MCP server from `dist/`. |
-| `pnpm changelog` | Generate `CHANGELOG.md` with git-cliff. |
+| Command          | Purpose                                  |
+| ---------------- | ---------------------------------------- |
+| `pnpm install`   | Install dependencies and the Git hooks.  |
+| `pnpm lint`      | Run Biome.                               |
+| `pnpm format`    | Apply Biome fixes and formatting.        |
+| `pnpm typecheck` | Run the TypeScript compiler.             |
+| `pnpm test`      | Run Vitest with coverage.                |
+| `pnpm check`     | Run lint, typecheck, and test.           |
+| `pnpm build`     | Compile `src/` to `dist/`.               |
+| `pnpm start`     | Start the stdio MCP server from `dist/`. |
+| `pnpm changelog` | Generate `CHANGELOG.md` with git-cliff.  |
 
 Run `pnpm check` after a change batch. Run it again before a push.
 
@@ -47,13 +47,13 @@ exist until you build.
 
 ### Source Layout
 
-| Path | Rule |
-| --- | --- |
-| `src/core/` | Pure functions. No I/O. 100% coverage required. |
-| `src/shell/` | Side effects only. Process, filesystem, and registry access. |
-| `src/tools/` | Zod input schemas and tool handlers. Wires core to shell. |
-| `src/server.ts` | Registers the five tools on one `McpServer`. |
-| `src/index.ts` | Binary entry point. Connects the stdio transport. |
+| Path            | Rule                                                         |
+| --------------- | ------------------------------------------------------------ |
+| `src/core/`     | Pure functions. No I/O. 100% coverage required.              |
+| `src/shell/`    | Side effects only. Process, filesystem, and registry access. |
+| `src/tools/`    | Zod input schemas and tool handlers. Wires core to shell.    |
+| `src/server.ts` | Registers the five tools on one `McpServer`.                 |
+| `src/index.ts`  | Binary entry point. Connects the stdio transport.            |
 
 ### Server Rules
 
@@ -84,9 +84,9 @@ Context is limited. Use it carefully.
 
 **Context limits.**
 
-* At 25%, identify the main context cost.
-* At 50%, reduce context by writing state to disk, delegating reads, or narrowing reads.
-* At 75%, stop new work and reduce context first.
+- At 25%, identify the main context cost.
+- At 50%, reduce context by writing state to disk, delegating reads, or narrowing reads.
+- At 75%, stop new work and reduce context first.
 
 **Persist state.** Store plans, findings, and decisions in files.
 
@@ -96,43 +96,43 @@ Context is limited. Use it carefully.
 
 ### Platform
 
-* Node.js LTS
-* ESM
-* pnpm
-* TypeScript
+- Node.js LTS
+- ESM
+- pnpm
+- TypeScript
 
 ### Development
 
-* [Biome](https://biomejs.dev/) — lint, format, imports
-* [Vitest](https://vitest.dev/) — tests and coverage
-* [simple-git-hooks](https://github.com/toplenboren/simple-git-hooks) — Git hooks
-* [commitlint](https://commitlint.js.org/) — Conventional Commits
-* [git-cliff](https://git-cliff.org/) — changelog generation
+- [Biome](https://biomejs.dev/) — lint, format, imports
+- [Vitest](https://vitest.dev/) — tests and coverage
+- [simple-git-hooks](https://github.com/toplenboren/simple-git-hooks) — Git hooks
+- [commitlint](https://commitlint.js.org/) — Conventional Commits
+- [git-cliff](https://git-cliff.org/) — changelog generation
 
 ### Runtime
 
-* Web APIs first: `fetch`, `Request`, `Response`, `URL`, `AbortSignal`, Web Crypto, Web Streams
-* [Zod](https://zod.dev/) — validation and configuration
-* [Pino](https://getpino.io/) — structured logging
-* [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk) — MCP server and stdio transport
+- Web APIs first: `fetch`, `Request`, `Response`, `URL`, `AbortSignal`, Web Crypto, Web Streams
+- [Zod](https://zod.dev/) — validation and configuration
+- [Pino](https://getpino.io/) — structured logging
+- [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk) — MCP server and stdio transport
 
 Prefer built-in APIs.
 
-* Use `fetch` for HTTP.
-* Use `node:util.parseArgs` for small CLIs.
-* Use `node:fs/promises`, `node:path`, and `node:crypto`.
-* Use arrays, iterators, `Map`, and `Set` for normal data work.
-* Add database, dataframe, notebook, or chart libraries only when required.
+- Use `fetch` for HTTP.
+- Use `node:util.parseArgs` for small CLIs.
+- Use `node:fs/promises`, `node:path`, and `node:crypto`.
+- Use arrays, iterators, `Map`, and `Set` for normal data work.
+- Add database, dataframe, notebook, or chart libraries only when required.
 
 Do not add `Effect`, `fp-ts`, DI containers, ORMs, or similar frameworks by default.
 
 ## 4. Standards
 
-* [SemVer 2.0.0](https://semver.org/)
-* [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
-* [Contributor Covenant 3.0](https://www.contributor-covenant.org/version/3/0/code_of_conduct/)
-* `LICENSE`: AGPL-3.0
-* SPDX: `AGPL-3.0-only`
+- [SemVer 2.0.0](https://semver.org/)
+- [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+- [Contributor Covenant 3.0](https://www.contributor-covenant.org/version/3/0/code_of_conduct/)
+- `LICENSE`: AGPL-3.0
+- SPDX: `AGPL-3.0-only`
 
 Generate `CHANGELOG.md` with git-cliff. Do not edit it by hand.
 
@@ -140,54 +140,54 @@ Generate `CHANGELOG.md` with git-cliff. Do not edit it by hand.
 
 Use these rules:
 
-* Use ESM only.
-* Set `"type": "module"`.
-* Use a functional core and an imperative shell.
-* Keep business logic pure.
-* Isolate network, file, database, clock, randomness, and process access.
-* Prefer functions and plain data.
-* Use classes only when identity or lifecycle requires them.
-* Pass dependencies as function arguments or factory parameters.
-* Use Zod at external boundaries.
-* Infer internal types from Zod when possible.
-* Prefer `type` over `interface`.
-* Prefer `readonly` data.
-* Prefer discriminated unions over inheritance.
-* Use `unknown` for untrusted input.
-* Do not use `any` to suppress type errors.
-* Avoid `enum`.
-* Use literal unions or `as const`.
-* Use `satisfies` when appropriate.
-* Exhaust all discriminated union cases.
-* Use `import type` for type-only imports.
-* Do not use TypeScript `paths` for runtime aliases.
-* Keep comments focused on contracts and non-obvious decisions.
-* Require 100% coverage for core logic.
+- Use ESM only.
+- Set `"type": "module"`.
+- Use a functional core and an imperative shell.
+- Keep business logic pure.
+- Isolate network, file, database, clock, randomness, and process access.
+- Prefer functions and plain data.
+- Use classes only when identity or lifecycle requires them.
+- Pass dependencies as function arguments or factory parameters.
+- Use Zod at external boundaries.
+- Infer internal types from Zod when possible.
+- Prefer `type` over `interface`.
+- Prefer `readonly` data.
+- Prefer discriminated unions over inheritance.
+- Use `unknown` for untrusted input.
+- Do not use `any` to suppress type errors.
+- Avoid `enum`.
+- Use literal unions or `as const`.
+- Use `satisfies` when appropriate.
+- Exhaust all discriminated union cases.
+- Use `import type` for type-only imports.
+- Do not use TypeScript `paths` for runtime aliases.
+- Keep comments focused on contracts and non-obvious decisions.
+- Require 100% coverage for core logic.
 
 Use a small `Result` type for expected failures when useful:
 
 ```ts
 type Result<T, E> =
-  | { readonly ok: true; readonly value: T }
-  | { readonly ok: false; readonly error: E }
+	| { readonly ok: true; readonly value: T }
+	| { readonly ok: false; readonly error: E };
 ```
 
 Recommended `tsconfig.json`:
 
 ```json
 {
-  "compilerOptions": {
-    "strict": true,
-    "noEmit": true,
-    "target": "ESNext",
-    "module": "NodeNext",
-    "verbatimModuleSyntax": true,
-    "erasableSyntaxOnly": true,
-    "rewriteRelativeImportExtensions": true,
-    "isolatedModules": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true
-  }
+	"compilerOptions": {
+		"strict": true,
+		"noEmit": true,
+		"target": "ESNext",
+		"module": "NodeNext",
+		"verbatimModuleSyntax": true,
+		"erasableSyntaxOnly": true,
+		"rewriteRelativeImportExtensions": true,
+		"isolatedModules": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true
+	}
 }
 ```
 
@@ -252,19 +252,19 @@ gh api -X PUT \
 
 This repository runs these rules on `main`:
 
-| Rule | Value |
-| --- | --- |
-| Required status check | `quality-gate`, strict |
-| Required approvals | 0 |
-| Stale approval dismissal | on |
-| Code-owner approval | on |
-| Last-push approval | **off** |
-| Conversation resolution | on |
-| Linear history | on |
-| Required signatures | on |
-| `enforce_admins` | on |
-| Force push | blocked |
-| Branch deletion | blocked |
+| Rule                     | Value                  |
+| ------------------------ | ---------------------- |
+| Required status check    | `quality-gate`, strict |
+| Required approvals       | 0                      |
+| Stale approval dismissal | on                     |
+| Code-owner approval      | on                     |
+| Last-push approval       | **off**                |
+| Conversation resolution  | on                     |
+| Linear history           | on                     |
+| Required signatures      | on                     |
+| `enforce_admins`         | on                     |
+| Force push               | blocked                |
+| Branch deletion          | blocked                |
 
 Last-push approval is off for a reason. GitHub does not let an author approve their own pull
 request. With one maintainer, that rule blocks every merge, and `gh pr merge --admin` does not
@@ -293,8 +293,8 @@ The package is `quarto-cli-mcp` on npm. A `v*` tag starts `.github/workflows/rel
 Do the release in this order.
 
 1. Open a preparation pull request. Set the new version in `package.json` and in `CITATION.cff`.
-2. Generate the changelog with `pnpm exec git-cliff --tag v<version> -o CHANGELOG.md`. Do not edit
-   that file by hand.
+2. Generate the changelog with `pnpm exec git-cliff --tag v<version> -o CHANGELOG.md`, then
+   run `pnpm exec biome format --write CHANGELOG.md`. Do not edit that file by hand.
 3. Merge the pull request.
 4. Sign the tag and push it.
 
@@ -324,24 +324,24 @@ run again.
 
 Use these defaults:
 
-* Set top-level `permissions: contents: read`.
-* Increase permissions only for jobs that need them.
-* Use `pnpm install --frozen-lockfile`.
-* Pin GitHub Actions to full commit SHAs.
-* Use Dependabot for updates. Do not use Renovate.
-* Avoid package lifecycle scripts unless required.
-* Do not execute fork code with privileged credentials.
-* Do not use untrusted `github.event.*` values directly in `run:`.
-* Pass untrusted values through `env:`.
-* Quote shell variables.
-* Use OIDC for cloud authentication.
-* Do not store long-lived cloud credentials.
-* Store secrets as separate scalar values.
-* Use GitHub Environments for deployments.
-* Prefer environment secrets over repository secrets.
-* Do not use self-hosted runners for public repositories.
-* Add `.github/workflows/**` to `CODEOWNERS`.
-* Require the quality gate, CodeQL, and dependency review.
+- Set top-level `permissions: contents: read`.
+- Increase permissions only for jobs that need them.
+- Use `pnpm install --frozen-lockfile`.
+- Pin GitHub Actions to full commit SHAs.
+- Use Dependabot for updates. Do not use Renovate.
+- Avoid package lifecycle scripts unless required.
+- Do not execute fork code with privileged credentials.
+- Do not use untrusted `github.event.*` values directly in `run:`.
+- Pass untrusted values through `env:`.
+- Quote shell variables.
+- Use OIDC for cloud authentication.
+- Do not store long-lived cloud credentials.
+- Store secrets as separate scalar values.
+- Use GitHub Environments for deployments.
+- Prefer environment secrets over repository secrets.
+- Do not use self-hosted runners for public repositories.
+- Add `.github/workflows/**` to `CODEOWNERS`.
+- Require the quality gate, CodeQL, and dependency review.
 
 CI and local hooks must use the same quality gate.
 
