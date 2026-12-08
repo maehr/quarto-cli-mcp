@@ -59,7 +59,7 @@ type CreateProjectResult = {
 quarto create project <type> . --no-open --no-prompt
 ```
 
-Verified on Quarto 1.10.18: `.` creates the project in the current directory.
+Verified on Quarto 1.11.9: `.` creates the project in the current directory.
 
 4. If `config` exists, replace `_quarto.yml` with its YAML form.
 5. If the resolved metadata has one key or more, write `_metadata.yml` with its YAML form.
@@ -265,11 +265,11 @@ merges key by key. A sequence does not follow that order. Read "Limits".
 | Sibling format | `format.html` | `format.pdf` | — | `html` only |
 | Author, entries differ | one `author` | one other `author` | — | two authors |
 | Author, entries identical | one `author` | the same `author` | — | one author |
-| Author in the document | one `author` | one other `author` | one other `author` | the document author only |
+| Author in the document | one `author` | one other `author` | one other `author` | three authors: defaults, document, project |
 | `authors` in the document | one `author` | — | one `authors` | two authors |
 | Subdirectory | one `author` | — | — | the project root only |
 
-Measured on Quarto 1.10.18. `test/tools/metadata-merge.test.ts` holds one test for each row. A
+Measured on Quarto 1.11.9. `test/tools/metadata-merge.test.ts` holds one test for each row. A
 Quarto upgrade that changes a rule fails the build.
 
 ### Limits
@@ -293,16 +293,19 @@ that is identical to another entry. It does not replace the sequence.
 A project config that names one other author still carries the author from the defaults. Both names
 reach the rendered page.
 
-A document behaves differently. An `author` key in the document front matter replaces the whole
-inherited list. Only the author of the document reaches the rendered page.
+A document does the same. An `author` key in the document front matter also adds to the inherited
+list. The rendered page lists the author from the defaults, the author of the document, and the
+author from the project config, in that order. Quarto 1.10 replaced the list in this case. Quarto
+1.11 does not.
 
-Caution: `quarto inspect` reports the joined list for that case. The render then narrows the list.
+Caution: `quarto inspect` lists the same authors in another order: project config, defaults, document.
 Trust the rendered page.
 
 Caution: `authors` is a different key from `author`. An `authors` key in a document does not replace
 the inherited `author`. Both names reach the rendered page.
 
-Set `useDefaults: false`, or pass an explicit `metadata`, when a project needs its own author list.
+Set `useDefaults: false`, or pass an explicit `metadata`, when a project needs its own author list. No
+other setting removes an author from the defaults.
 
 #### Limit — the defaults do not reach a subdirectory
 

@@ -14,9 +14,9 @@ import { hasQuarto } from '../support/quarto.ts';
  * These tests measure Quarto, not the server. SPECS.md keeps every YAML merge inside Quarto, so a
  * Quarto upgrade that changes a rule must fail the build and force a documentation change.
  *
- * Measured on Quarto 1.10.18. SPECS.md holds the same table.
+ * Measured on Quarto 1.11.9. SPECS.md holds the same table.
  *
- * Caution: `quarto inspect` and a real render disagree about `author`. Every author case therefore
+ * Caution: `quarto inspect` and a real render list `author` in a different order. Every author case therefore
  * asserts the rendered output, which is what a user sees.
  */
 
@@ -165,18 +165,18 @@ describe.skipIf(!hasQuarto)('how Quarto merges the metadata defaults', () => {
 		});
 	});
 
-	describe('a document author replaces the inherited list', () => {
-		it('renders the author of the document only', async () => {
+	describe('a document author joins the inherited list', () => {
+		it('renders the defaults, the document, and the project config, in that order', async () => {
 			const project = await build({
 				defaults: { author: ADA },
 				projectConfig: { author: ALAN },
 				document: 'author:\n  - name: Grace Hopper\n',
 			});
 
-			expect(await renderedNames(project)).toEqual(['Grace Hopper']);
+			expect(await renderedNames(project)).toEqual(['Ada Lovelace', 'Grace Hopper', 'Alan Turing']);
 		});
 
-		it('reports every level in quarto inspect, which the render then narrows', async () => {
+		it('reports every level in quarto inspect', async () => {
 			const project = await build({
 				defaults: { author: ADA },
 				projectConfig: { author: ALAN },

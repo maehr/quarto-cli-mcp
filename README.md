@@ -112,8 +112,7 @@ Quarto owns the merge. The server writes one file and changes nothing else.
    project. A project that asks for `pdf` then renders `html` only.
 2. An author in the defaults is additive. A project that names one other author still carries the
    author from the defaults. To get one author list, set `useDefaults: false`, or pass an explicit
-   `metadata`. An `author` key in a document front matter does replace the inherited list, but the
-   `authors` spelling does not.
+   `metadata`. An `author` key in a document front matter does not replace the inherited list either.
 3. The defaults reach the project root only. A document in `chapters/` gets nothing from them. This
    limits their value for a book or for a manuscript.
 
