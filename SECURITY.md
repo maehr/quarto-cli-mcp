@@ -17,11 +17,11 @@ Include the affected version, the steps to reproduce, and the impact you expect.
 
 ## Response times
 
-| Stage | Target |
-| --- | --- |
-| Acknowledgement | 5 working days |
-| Initial assessment | 10 working days |
-| Public disclosure | 90 days after the report, or earlier when a fix ships |
+| Stage              | Target                                                |
+| ------------------ | ----------------------------------------------------- |
+| Acknowledgement    | 5 working days                                        |
+| Initial assessment | 10 working days                                       |
+| Public disclosure  | 90 days after the report, or earlier when a fix ships |
 
 ## Threat model
 

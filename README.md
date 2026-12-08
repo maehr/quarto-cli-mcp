@@ -18,13 +18,13 @@ configuration, formats, render behavior, and inspect output.
 
 ## Tools
 
-| Tool | Purpose |
-| --- | --- |
-| `quarto_create_project` | Create a temporary Quarto project and write initial files. |
-| `quarto_render` | Render the project or one input file. |
-| `quarto_inspect` | Return Quarto's inspect JSON for the project or one input file. |
-| `quarto_defaults_get` | Read the stored metadata defaults and the path of their file. |
-| `quarto_defaults_set` | Store the metadata defaults for every new project. |
+| Tool                    | Purpose                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| `quarto_create_project` | Create a temporary Quarto project and write initial files.      |
+| `quarto_render`         | Render the project or one input file.                           |
+| `quarto_inspect`        | Return Quarto's inspect JSON for the project or one input file. |
+| `quarto_defaults_get`   | Read the stored metadata defaults and the path of their file.   |
+| `quarto_defaults_set`   | Store the metadata defaults for every new project.              |
 
 Read [`SPECS.md`](SPECS.md) for the full contract.
 
@@ -39,12 +39,12 @@ The server speaks MCP over stdio. Add it to a client configuration:
 
 ```json
 {
-  "mcpServers": {
-    "quarto": {
-      "command": "npx",
-      "args": ["-y", "quarto-cli-mcp"]
-    }
-  }
+	"mcpServers": {
+		"quarto": {
+			"command": "npx",
+			"args": ["-y", "quarto-cli-mcp"]
+		}
+	}
 }
 ```
 
@@ -68,17 +68,17 @@ Store your name, your affiliation, and your ORCID one time. Call `quarto_default
 
 ```json
 {
-  "metadata": {
-    "author": [
-      {
-        "name": "Ada Lovelace",
-        "orcid": "0000-0002-1825-0097",
-        "affiliations": [{ "name": "University of Basel" }]
-      }
-    ],
-    "lang": "en",
-    "license": "CC BY 4.0"
-  }
+	"metadata": {
+		"author": [
+			{
+				"name": "Ada Lovelace",
+				"orcid": "0000-0002-1825-0097",
+				"affiliations": [{ "name": "University of Basel" }]
+			}
+		],
+		"lang": "en",
+		"license": "CC BY 4.0"
+	}
 }
 ```
 
@@ -123,13 +123,13 @@ Read the [Limits section of `SPECS.md`](SPECS.md#limits) for the measured table.
 Set these environment variables to change the process limits. They are server configuration,
 never tool parameters.
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `QUARTO_MCP_RENDER_TIMEOUT_MS` | `120000` | Stop a Quarto run after this time. |
-| `QUARTO_MCP_MAX_OUTPUT_BYTES` | `1048576` | Cap `stdout` and `stderr` per run. |
-| `QUARTO_MCP_MAX_PROJECT_BYTES` | `268435456` | Temporary storage budget. |
-| `QUARTO_MCP_LOG_LEVEL` | `info` | Pino log level. Logs go to stderr. |
-| `QUARTO_MCP_DEFAULTS_FILE` | see below | The metadata defaults file. |
+| Variable                       | Default     | Meaning                            |
+| ------------------------------ | ----------- | ---------------------------------- |
+| `QUARTO_MCP_RENDER_TIMEOUT_MS` | `120000`    | Stop a Quarto run after this time. |
+| `QUARTO_MCP_MAX_OUTPUT_BYTES`  | `1048576`   | Cap `stdout` and `stderr` per run. |
+| `QUARTO_MCP_MAX_PROJECT_BYTES` | `268435456` | Temporary storage budget.          |
+| `QUARTO_MCP_LOG_LEVEL`         | `info`      | Pino log level. Logs go to stderr. |
+| `QUARTO_MCP_DEFAULTS_FILE`     | see below   | The metadata defaults file.        |
 
 The server resolves the defaults file in this order. The first match wins:
 `QUARTO_MCP_DEFAULTS_FILE`, then `$XDG_CONFIG_HOME/quarto-cli-mcp/defaults.yml`, then
