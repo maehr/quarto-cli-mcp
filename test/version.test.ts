@@ -19,6 +19,14 @@ describe('the version number', () => {
 		expect(String(citation.version)).toBe(packageVersion);
 	});
 
+	// Zenodo uses `.zenodo.json` alone and ignores `CITATION.cff` when both exist.
+	it('matches .zenodo.json and names a valid Zenodo license', () => {
+		const zenodo = JSON.parse(read('.zenodo.json')) as { version: unknown; license: unknown };
+
+		expect(zenodo.version).toBe(packageVersion);
+		expect(zenodo.license).toBe('agpl-3.0-only');
+	});
+
 	it('is a SemVer number', () => {
 		expect(packageVersion).toMatch(/^\d+\.\d+\.\d+(?:[-+].+)?$/);
 	});
