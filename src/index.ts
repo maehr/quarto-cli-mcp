@@ -6,6 +6,7 @@ import { parseServerConfig } from './core/config.ts';
 import { resolveDefaultsPath } from './core/defaults.ts';
 import { createServer } from './server.ts';
 import { createDefaultsStore } from './shell/defaults.ts';
+import { sweepStaleProjectDirs } from './shell/files.ts';
 import { createRegistry } from './shell/registry.ts';
 
 // Stdout carries the MCP protocol, so every log line goes to stderr.
@@ -52,6 +53,17 @@ const main = async (): Promise<void> => {
 
 	await server.connect(new StdioServerTransport());
 	logger.info({ limits: config.value, defaultsPath }, 'Quarto MCP server ready on stdio.');
+
+	// A crash or SIGKILL skips the shutdown handlers. Sweep after the handshake, and log a failure.
+	sweepStaleProjectDirs()
+		.then((removed) => {
+			if (removed.length > 0) {
+				logger.info({ removed }, 'Removed stale temporary projects.');
+			}
+		})
+		.catch((cause: unknown) => {
+			logger.warn({ cause }, 'The stale project sweep failed.');
+		});
 };
 
 main().catch((cause: unknown) => {

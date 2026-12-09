@@ -342,6 +342,13 @@ Clients use only `projectId`.
 - A project ID is valid only for the current server process.
 - Remove a project directory if project creation fails.
 - Remove temporary projects when the server stops.
+- Name each project directory `quarto-mcp-<pid>-<random>`. `<pid>` is the server process ID.
+- At startup, after the handshake, sweep the temporary directory. Never delay the handshake.
+- Remove a `quarto-mcp-<pid>-*` directory when no process with that `<pid>` runs.
+- Keep a directory whose owner process runs. A sibling server may own it.
+- Remove an older `quarto-mcp-*` directory without a PID only when it is over 24 hours old.
+- Log a sweep failure to stderr. Do not raise it.
+- Limit: a reused PID keeps a stale directory until a later sweep.
 - Serialize operations for the same project.
 
 ---
