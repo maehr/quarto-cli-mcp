@@ -7,7 +7,8 @@ It exposes five tools: `quarto_create_project`, `quarto_render`, `quarto_inspect
 
 Quarto stays the source of truth for configuration, formats, render behavior, and inspect output.
 
-`SPECS.md` is the product contract. Change `SPECS.md` before you change behavior.
+`SPECS.md` is the product contract. Change `SPECS.md` before you change behavior. Use plan mode for
+a change to `SPECS.md`.
 
 This file is the general TypeScript agent-tooling specification, reduced to the parts that apply
 here. It drops the browser and WASM rules, because this is a Node-only server. It drops the fork
