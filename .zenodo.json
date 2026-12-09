@@ -1,0 +1,15 @@
+{
+	"title": "Quarto MCP",
+	"version": "0.2.0",
+	"upload_type": "software",
+	"license": "agpl-3.0-only",
+	"description": "A thin Model Context Protocol server that wraps the Quarto CLI.",
+	"creators": [
+		{
+			"name": "Mähr, Moritz",
+			"orcid": "0000-0002-1367-1618",
+			"affiliation": "University of Bern; ETH Zurich"
+		}
+	],
+	"keywords": ["mcp", "quarto", "model-context-protocol"]
+}

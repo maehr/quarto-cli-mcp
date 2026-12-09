@@ -370,6 +370,9 @@ Do not accept an executable path from the client.
 
 Use argument arrays only.
 
+The server sets a render timeout, stdout and stderr size limits, and temporary storage limits. These
+limits are server configuration, not tool parameters.
+
 ---
 
 ## Path Safety
@@ -402,20 +405,6 @@ Do not copy Quarto security or configuration rules into the MCP.
 
 ---
 
-## Process Limits
-
-The server should define:
-
-- a render timeout,
-- stdout and stderr size limits,
-- temporary storage limits.
-
-These limits are server configuration.
-
-They are not MCP tool parameters.
-
----
-
 ## Errors
 
 Return an MCP tool error for:
@@ -434,49 +423,21 @@ For `quarto_render`, also return the defined `RenderResult` when Quarto starts b
 
 ## Out of Scope
 
-Do not expose these commands in v0.2:
+Do not expose these Quarto commands in v0.2: `preview`, `serve`, `publish`, `install`, `update`,
+`remove`, `pandoc`, `typst`, and `run`.
 
-- `preview`
-- `serve`
-- `publish`
-- `install`
-- `update`
-- `remove`
-- `pandoc`
-- `typst`
-- `run`
-
-Do not add a general Quarto command tool.
-
-Do not add Quarto configuration schemas.
-
-Do not implement Quarto configuration behavior.
-
-Do not merge YAML in the MCP. Quarto merges configuration files.
-
-Do not add named metadata profiles.
+Do not add a general Quarto command tool, a configuration schema, named metadata profiles, or any
+Quarto configuration behavior. Quarto merges configuration files, not the MCP.
 
 ---
 
-## Architecture
+## Verification
 
-```text
-MCP
-├── temporary project lifecycle
-├── project registry
-├── metadata defaults file
-├── file writes
-├── YAML serialization
-├── path validation
-├── safe CLI calls
-└── process limits
+Run these steps by hand before a handoff or a release. Quarto must be on `PATH`.
 
-Quarto
-├── configuration
-├── metadata merge and precedence
-├── formats
-├── render behavior
-└── inspect behavior
-```
-
-Keep the MCP thin.
+1. Run `pnpm build`. Start `pnpm start` from an MCP client.
+2. Call `quarto_create_project`. Expect a `projectId`.
+3. Call `quarto_render` with that `projectId`. Expect `success: true` and the output files.
+4. Call `quarto_inspect` with that `projectId`. Expect the inspect JSON of Quarto.
+5. Call `quarto_defaults_set`, then `quarto_defaults_get`. Expect the stored value and the file path.
+6. Stop the client. Expect no `quarto-mcp-*` directory in the temporary directory.

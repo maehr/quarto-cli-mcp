@@ -6,4 +6,3 @@ Use `AGENTS.md` as the canonical machine contract. The lines below add what is s
 
 - `pnpm check` after a normal change batch
 - `pnpm check` and the end-to-end steps in `SPECS.md` before a handoff or a release
-- Use plan mode for a change to `SPECS.md`

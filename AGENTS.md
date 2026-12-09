@@ -7,7 +7,8 @@ It exposes five tools: `quarto_create_project`, `quarto_render`, `quarto_inspect
 
 Quarto stays the source of truth for configuration, formats, render behavior, and inspect output.
 
-`SPECS.md` is the product contract. Change `SPECS.md` before you change behavior.
+`SPECS.md` is the product contract. Change `SPECS.md` before you change behavior. Use plan mode for
+a change to `SPECS.md`.
 
 This file is the general TypeScript agent-tooling specification, reduced to the parts that apply
 here. It drops the browser and WASM rules, because this is a Node-only server. It drops the fork
@@ -288,11 +289,11 @@ matrix job reports one check per combination, so its own name is not stable enou
 The package is `quarto-cli-mcp` on npm. A `v*` tag starts `.github/workflows/release.yml`.
 
 `package.json` is the one source for the version. `src/server.ts` reads it, and a test asserts that
-`CITATION.cff` holds the same value.
+`CITATION.cff` and `.zenodo.json` hold the same value.
 
 Do the release in this order.
 
-1. Open a preparation pull request. Set the new version in `package.json` and in `CITATION.cff`.
+1. Open a preparation pull request. Set the new version in `package.json`, `CITATION.cff`, and `.zenodo.json`.
 2. Generate the changelog with `pnpm exec git-cliff --tag v<version> -o CHANGELOG.md`, then
    run `pnpm exec biome format --write CHANGELOG.md`. Do not edit that file by hand.
 3. Merge the pull request.
