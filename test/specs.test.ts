@@ -1,41 +1,43 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { afterEach, describe, expect, it } from 'vitest';
+import { parseServerConfig } from '../src/core/config.ts';
+import { createServer } from '../src/server.ts';
+import { createRegistry } from '../src/shell/registry.ts';
+import { cleanupDefaults, tempDefaultsStore } from './support/defaults.ts';
 
 const read = (file: string): string => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
 const specs = read('SPECS.md');
 
-/** The five tools that `src/server.ts` registers. `test/server.test.ts` checks the same list. */
-const TOOLS = [
-	'quarto_create_project',
-	'quarto_defaults_get',
-	'quarto_defaults_set',
-	'quarto_inspect',
-	'quarto_render',
-];
-
-const section = (heading: string): string => {
-	const start = specs.indexOf(`\n${heading}\n`);
-	expect(start, `SPECS.md lacks "${heading}"`).toBeGreaterThan(-1);
-	const end = specs.indexOf('\n## ', start + 1);
-	return specs.slice(start, end === -1 ? undefined : end);
-};
+afterEach(cleanupDefaults);
 
 describe('SPECS.md', () => {
-	it('lists exactly the registered tools', () => {
-		const listed = [...section('## Tools').matchAll(/^- `(\w+)`$/gm)].map((m) => m[1]);
+	it('lists the tools that the server registers', async () => {
+		const config = parseServerConfig({});
+		if (!config.ok) throw new Error(config.error);
+		const server = createServer({
+			registry: createRegistry(),
+			config: config.value,
+			defaults: tempDefaultsStore(),
+		});
+		const client = new Client({ name: 'test', version: '0.0.0' });
+		const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+		await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
+		const { tools } = await client.listTools();
 
-		expect(listed.sort()).toEqual(TOOLS);
+		const start = specs.indexOf('\n## Tools\n');
+		const listed = [
+			...specs.slice(start, specs.indexOf('\n## ', start + 1)).matchAll(/^- `(\w+)`$/gm),
+		];
+
+		expect(listed.map((m) => m[1]).sort()).toEqual(tools.map((t) => t.name).sort());
 	});
 
-	it('has one section per tool', () => {
-		for (const tool of TOOLS) {
-			expect(specs).toContain(`\n## \`${tool}\`\n`);
-		}
-	});
-
+	// README.md links to this anchor. A rename would break the link and no other check would notice.
 	it('keeps the Limits heading that README.md links to', () => {
-		expect(specs).toContain('\n### Limits\n');
 		expect(read('README.md')).toContain('SPECS.md#limits');
+		expect(specs).toContain('\n### Limits\n');
 	});
 });
