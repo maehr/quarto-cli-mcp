@@ -33,6 +33,14 @@ const waitForEmpty = async (tmp: string, timeoutMs = 10_000): Promise<void> => {
 	}
 };
 
+/** The child's stderr reaches the test through a pipe, so the line can arrive after the effect. */
+const waitForLog = async (log: () => string, text: string, timeoutMs = 10_000): Promise<void> => {
+	const deadline = Date.now() + timeoutMs;
+	while (!log().includes(text) && Date.now() < deadline) {
+		await new Promise((resolve) => setTimeout(resolve, 50));
+	}
+};
+
 /** Start the server over a real pipe, and leave one temporary project behind. */
 const startServer = async (): Promise<{
 	tmp: string;
@@ -79,6 +87,8 @@ describe.skipIf(!hasQuarto)('the stdio server', () => {
 
 		await transport.close();
 
+		await waitForLog(reason, 'stdin-end');
+
 		expect(projects(tmp)).toEqual([]);
 		// The client sends SIGTERM only after it waits 2000 ms. The logged reason proves that the
 		// end of stdin removed the project, and not the signal.
@@ -92,6 +102,7 @@ describe.skipIf(!hasQuarto)('the stdio server', () => {
 
 		process.kill(pid as number, 'SIGTERM');
 		await waitForEmpty(tmp);
+		await waitForLog(reason, 'SIGTERM');
 
 		expect(projects(tmp)).toEqual([]);
 		expect(reason()).toContain('SIGTERM');
