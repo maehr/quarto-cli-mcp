@@ -16,8 +16,7 @@ const DEFAULTS_FILE = 'defaults.yml';
 const HEADER = '# Managed by quarto-cli-mcp. Written into new projects as _metadata.yml.\n';
 
 export type DefaultsError =
-	| { readonly kind: 'invalid-yaml'; readonly message: string }
-	| { readonly kind: 'not-a-mapping' };
+	{ readonly kind: 'invalid-yaml'; readonly message: string } | { readonly kind: 'not-a-mapping' };
 
 export const describeDefaultsError = (error: DefaultsError): string => {
 	switch (error.kind) {
