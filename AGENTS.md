@@ -169,8 +169,7 @@ Use a small `Result` type for expected failures when useful:
 
 ```ts
 type Result<T, E> =
-	| { readonly ok: true; readonly value: T }
-	| { readonly ok: false; readonly error: E };
+	{ readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E };
 ```
 
 Recommended `tsconfig.json`:
